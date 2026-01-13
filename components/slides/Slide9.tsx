@@ -13,10 +13,13 @@ export const Slide9: React.FC<SlideProps> = ({ isActive }) => {
   ];
 
   return (
-    <div className="max-w-6xl w-full space-y-6 md:space-y-8 py-2">
-      <div className="text-center">
-        <motion.h2 
-          className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-emerald-950"
+    <div className="max-w-6xl w-full space-y-3 md:space-y-4 py-1 px-2 overflow-hidden">
+      <div className="text-center relative">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 opacity-[0.03]">
+          <img src="/assets/symbol.png" alt="" className="w-64" />
+        </div>
+        <motion.h2
+          className="text-2xl md:text-4xl font-black text-emerald-950 tracking-tight"
           initial={{ y: -20, opacity: 0 }}
           animate={isActive ? { y: 0, opacity: 1 } : {}}
         >
@@ -24,37 +27,37 @@ export const Slide9: React.FC<SlideProps> = ({ isActive }) => {
         </motion.h2>
       </div>
 
-      <motion.div 
-        className="overflow-hidden rounded-2xl md:rounded-[2rem] shadow-xl border border-slate-200 bg-white"
+      <motion.div
+        className="overflow-hidden rounded-[1.5rem] shadow-2xl border border-slate-200 bg-white relative"
         initial={{ y: 30, opacity: 0 }}
         animate={isActive ? { y: 0, opacity: 1 } : {}}
         transition={{ delay: 0.2 }}
       >
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto no-scrollbar">
           <table className="w-full border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-emerald-950 text-sm md:text-base">
-                <th className="p-4 md:p-6 text-left font-bold border-b">Critério</th>
-                <th className="p-4 md:p-6 text-center font-bold border-b border-l">Produtora</th>
-                <th className="p-4 md:p-6 text-center font-bold border-b border-l">DIY</th>
-                <th className="p-4 md:p-6 text-center font-black border-b border-l bg-emerald-900 text-white">Prospera</th>
+              <tr className="bg-slate-50 text-emerald-950 text-sm md:text-lg italic">
+                <th className="p-2 md:p-3 text-left font-black border-b">Critério</th>
+                <th className="p-2 md:p-3 text-center font-bold border-b border-l opacity-50">Produtora</th>
+                <th className="p-2 md:p-3 text-center font-bold border-b border-l opacity-50">DIY</th>
+                <th className="p-2 md:p-3 text-center font-black border-b border-l bg-emerald-950 text-white shadow-xl">Prospera</th>
               </tr>
             </thead>
-            <tbody className="text-xs md:text-sm lg:text-base">
+            <tbody className="text-sm md:text-lg">
               {rows.map((row, i) => (
-                <tr key={i} className="group hover:bg-slate-50 transition-colors">
-                  <td className="p-3 md:p-5 font-bold text-slate-700 border-b">{row.label}</td>
-                  <td className="p-3 md:p-5 text-center text-slate-500 border-b border-l">{row.produtora}</td>
-                  <td className="p-3 md:p-5 text-center text-slate-500 border-b border-l">{row.diy}</td>
-                  <td className="p-3 md:p-5 text-center font-black text-emerald-700 border-b border-l bg-emerald-50/50">{row.prospera}</td>
+                <tr key={i} className="group hover:bg-emerald-50/30 transition-colors">
+                  <td className="p-1.5 md:p-3 font-bold text-emerald-950 border-b text-xs md:text-base leading-tight">{row.label}</td>
+                  <td className="p-1.5 md:p-3 text-center text-slate-400 border-b border-l text-xs md:text-base">{row.produtora}</td>
+                  <td className="p-1.5 md:p-3 text-center text-slate-400 border-b border-l text-xs md:text-base">{row.diy}</td>
+                  <td className="p-1.5 md:p-3 text-center font-black text-emerald-700 border-b border-l bg-emerald-50/30 group-hover:bg-emerald-50 transition-colors text-xs md:text-base">{row.prospera}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </motion.div>
-      <motion.p 
-        className="text-center text-slate-400 text-xs italic"
+      <motion.p
+        className="text-center text-slate-400 text-xs md:text-sm font-medium italic"
         initial={{ opacity: 0 }}
         animate={isActive ? { opacity: 1 } : {}}
         transition={{ delay: 0.5 }}

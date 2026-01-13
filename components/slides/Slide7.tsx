@@ -17,17 +17,17 @@ export const Slide7: React.FC<SlideProps> = ({ isActive }) => {
   ];
 
   return (
-    <div className="max-w-6xl w-full text-center space-y-16">
+    <div className="max-w-6xl w-full text-center space-y-3 md:space-y-4 py-1">
       <div className="space-y-4">
-        <motion.h2 
-          className="text-5xl font-extrabold text-emerald-950"
+        <motion.h2
+          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-emerald-950 leading-tight tracking-tight px-4"
           initial={{ y: 20, opacity: 0 }}
           animate={isActive ? { y: 0, opacity: 1 } : {}}
         >
           Para toda empresa que deseja prosperar este ano
         </motion.h2>
-        <motion.p 
-          className="text-xl text-slate-500"
+        <motion.p
+          className="text-base md:text-lg lg:text-xl text-slate-500 max-w-4xl mx-auto px-6"
           initial={{ opacity: 0 }}
           animate={isActive ? { opacity: 1 } : {}}
           transition={{ delay: 0.2 }}
@@ -36,28 +36,34 @@ export const Slide7: React.FC<SlideProps> = ({ isActive }) => {
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-5xl mx-auto px-4">
         {targets.map((item, i) => (
           <motion.div
             key={i}
-            className="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-xl hover:bg-emerald-50 hover:border-emerald-200 transition-all cursor-default"
+            className="p-3 md:p-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm hover:shadow-xl hover:bg-emerald-50 hover:border-emerald-200 transition-all cursor-default group relative overflow-hidden"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={isActive ? { scale: 1, opacity: 1 } : {}}
             transition={{ delay: 0.1 + i * 0.05 }}
           >
-            <div className="text-emerald-600 mb-4 flex justify-center">{item.icon}</div>
-            <p className="font-bold text-slate-800 text-sm">{item.label}</p>
+            <div className="absolute -bottom-2 -right-2 opacity-0 group-hover:opacity-[0.05] transition-opacity">
+              <img src="/assets/symbol.png" alt="" className="w-16" />
+            </div>
+            <div className="text-emerald-600 mb-3 flex justify-center group-hover:scale-110 transition-transform">
+              {React.cloneElement(item.icon as React.ReactElement, { size: 28 })}
+            </div>
+            <p className="font-bold text-slate-800 text-[10px] md:text-xs leading-tight">{item.label}</p>
           </motion.div>
         ))}
       </div>
 
-      <motion.div 
-        className="inline-block px-12 py-6 bg-emerald-950 text-white rounded-full text-2xl font-bold shadow-2xl"
+      <motion.div
+        className="inline-block px-5 py-2 md:px-8 md:py-3 bg-emerald-950 text-white rounded-[1.5rem] text-sm md:text-lg font-black shadow-2xl relative overflow-hidden group"
         initial={{ y: 30, opacity: 0 }}
         animate={isActive ? { y: 0, opacity: 1 } : {}}
         transition={{ delay: 0.8 }}
       >
-        O digital precisa estar à altura da sua dedicação física.
+        <img src="/assets/symbol.png" alt="" className="absolute -top-10 -left-10 w-32 opacity-10 group-hover:rotate-45 transition-transform duration-1000" />
+        <span className="relative z-10 italic">O digital precisa estar à altura da sua dedicação física.</span>
       </motion.div>
     </div>
   );
