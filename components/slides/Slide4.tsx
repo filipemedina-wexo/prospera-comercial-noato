@@ -7,17 +7,17 @@ import { Heart, Users, MapPin, CheckCircle2, Target } from 'lucide-react';
 
 export const Slide4: React.FC<SlideProps> = ({ isActive }) => {
   return (
-    <div className="max-w-6xl w-full flex flex-col lg:flex-row gap-6 lg:gap-12 items-center py-2 h-full">
-      <div className="lg:w-1/2 space-y-4 md:space-y-6">
+    <div className="max-w-6xl w-full flex flex-col lg:flex-row gap-4 lg:gap-12 items-center py-2 h-full">
+      <div className="lg:w-1/2 space-y-3 md:space-y-6">
         <motion.div
           initial={{ opacity: 0 }}
           animate={isActive ? { opacity: 1 } : {}}
-          className="bg-orange-50 text-orange-700 px-4 py-1 rounded-full text-[10px] md:text-xs font-bold w-fit uppercase tracking-widest border border-orange-100"
+          className="bg-orange-50 text-orange-700 px-3 py-1 rounded-full text-[9px] md:text-xs font-bold w-fit uppercase tracking-widest border border-orange-100"
         >
           Nossa Origem
         </motion.div>
         <motion.h2
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-emerald-950 leading-[1.1]"
+          className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-emerald-950 leading-[1.1] tracking-tight"
           initial={{ x: -30, opacity: 0 }}
           animate={isActive ? { x: 0, opacity: 1 } : {}}
         >
@@ -25,7 +25,7 @@ export const Slide4: React.FC<SlideProps> = ({ isActive }) => {
         </motion.h2>
 
         <motion.p
-          className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl"
+          className="text-sm sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-2xl px-1"
           initial={{ opacity: 0 }}
           animate={isActive ? { opacity: 1 } : {}}
           transition={{ delay: 0.2 }}

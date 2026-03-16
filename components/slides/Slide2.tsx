@@ -24,7 +24,7 @@ export const Slide2: React.FC<SlideProps> = ({ isActive }) => {
           O Cenário Atual
         </motion.div>
         <motion.h2
-          className="text-2xl sm:text-3xl lg:text-3xl font-black text-emerald-950 leading-[1.1]"
+          className="text-xl sm:text-3xl lg:text-3xl font-black text-emerald-950 leading-[1.1]"
           initial={{ y: 20, opacity: 0 }}
           animate={isActive ? { y: 0, opacity: 1 } : {}}
           transition={{ delay: 0.1 }}
@@ -43,14 +43,14 @@ export const Slide2: React.FC<SlideProps> = ({ isActive }) => {
               transition={{ delay: 0.2 + i * 0.1 }}
             >
               <XCircle className="text-rose-500 shrink-0 group-hover:scale-110 transition-transform" size={18} />
-              <span className="text-slate-700 font-semibold text-xs md:text-sm leading-tight">{p}</span>
+              <span className="text-slate-700 font-semibold text-[11px] md:text-sm leading-tight">{p}</span>
             </motion.div>
           ))}
         </div>
       </div>
 
       <motion.div
-        className="bg-emerald-950 p-5 md:p-6 rounded-[2rem] text-white shadow-2xl relative overflow-hidden flex flex-col justify-center min-h-[250px] md:min-h-[320px]"
+        className="bg-emerald-950 p-4 sm:p-5 md:p-6 rounded-[1.5rem] sm:rounded-[2rem] text-white shadow-2xl relative overflow-hidden flex flex-col justify-center min-h-[220px] md:min-h-[320px]"
         initial={{ scale: 0.95, opacity: 0 }}
         animate={isActive ? { scale: 1, opacity: 1 } : {}}
         transition={{ delay: 0.6 }}

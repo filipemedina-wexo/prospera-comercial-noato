@@ -5,13 +5,13 @@ import { SlideProps } from '../../types';
 
 export const Slide1: React.FC<SlideProps> = ({ isActive }) => {
   return (
-    <div className="max-w-5xl w-full text-center space-y-4 md:space-y-6 py-2 relative flex flex-col items-center justify-center">
+    <div className="max-w-5xl w-full text-center space-y-3 md:space-y-6 py-2 relative flex flex-col items-center justify-center">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-        <img src="/assets/symbol.png" alt="" className="w-[30rem] rotate-12" />
+        <img src="/assets/symbol.png" alt="" className="w-[15rem] sm:w-[20rem] md:w-[30rem] rotate-12" />
       </div>
 
       <motion.h1
-        className="text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-black text-emerald-950 tracking-tighter leading-none"
+        className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-emerald-950 tracking-tighter leading-none"
         initial={{ y: 20, opacity: 0 }}
         animate={isActive ? { y: 0, opacity: 1 } : {}}
       >
@@ -19,13 +19,13 @@ export const Slide1: React.FC<SlideProps> = ({ isActive }) => {
       </motion.h1>
 
       <motion.p
-        className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-slate-600 max-w-3xl mx-auto leading-tight font-medium"
+        className="text-base sm:text-xl md:text-2xl lg:text-2xl text-slate-600 max-w-3xl mx-auto leading-tight font-medium px-4"
         initial={{ y: 20, opacity: 0 }}
         animate={isActive ? { y: 0, opacity: 1 } : {}}
         transition={{ delay: 0.2 }}
       >
         Tecnologia acessível para negócios <br className="hidden md:block" />
-        <span className="text-emerald-700 font-extrabold underline decoration-emerald-200 decoration-4 underline-offset-8">prosperarem</span> de verdade.
+        <span className="text-emerald-700 font-extrabold underline decoration-emerald-200 decoration-4 underline-offset-4 sm:underline-offset-8">prosperarem</span> de verdade.
       </motion.p>
 
       <motion.div

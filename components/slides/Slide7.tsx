@@ -17,17 +17,17 @@ export const Slide7: React.FC<SlideProps> = ({ isActive }) => {
   ];
 
   return (
-    <div className="max-w-6xl w-full text-center space-y-3 md:space-y-4 py-1">
-      <div className="space-y-4">
+    <div className="max-w-6xl w-full text-center space-y-2 md:space-y-4 py-1">
+      <div className="space-y-2 md:space-y-4">
         <motion.h2
-          className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-emerald-950 leading-tight tracking-tight px-4"
+          className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-emerald-950 leading-tight tracking-tight px-4"
           initial={{ y: 20, opacity: 0 }}
           animate={isActive ? { y: 0, opacity: 1 } : {}}
         >
           Para toda empresa que deseja prosperar este ano
         </motion.h2>
         <motion.p
-          className="text-base md:text-lg lg:text-xl text-slate-500 max-w-4xl mx-auto px-6"
+          className="text-sm md:text-lg lg:text-xl text-slate-500 max-w-4xl mx-auto px-6"
           initial={{ opacity: 0 }}
           animate={isActive ? { opacity: 1 } : {}}
           transition={{ delay: 0.2 }}
@@ -36,11 +36,11 @@ export const Slide7: React.FC<SlideProps> = ({ isActive }) => {
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 md:gap-3 max-w-5xl mx-auto px-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1.5 md:gap-3 max-w-5xl mx-auto px-2 md:px-4">
         {targets.map((item, i) => (
           <motion.div
             key={i}
-            className="p-3 md:p-4 bg-white border border-slate-100 rounded-[1.5rem] shadow-sm hover:shadow-xl hover:bg-emerald-50 hover:border-emerald-200 transition-all cursor-default group relative overflow-hidden"
+            className="p-2 md:p-4 bg-white border border-slate-100 rounded-[1.2rem] md:rounded-[1.5rem] shadow-sm hover:shadow-xl hover:bg-emerald-50 hover:border-emerald-200 transition-all cursor-default group relative overflow-hidden h-[90px] md:h-auto flex flex-col justify-center"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={isActive ? { scale: 1, opacity: 1 } : {}}
             transition={{ delay: 0.1 + i * 0.05 }}
@@ -48,10 +48,10 @@ export const Slide7: React.FC<SlideProps> = ({ isActive }) => {
             <div className="absolute -bottom-2 -right-2 opacity-0 group-hover:opacity-[0.05] transition-opacity">
               <img src="/assets/symbol.png" alt="" className="w-16" />
             </div>
-            <div className="text-emerald-600 mb-3 flex justify-center group-hover:scale-110 transition-transform">
-              {React.cloneElement(item.icon as React.ReactElement, { size: 28 })}
+            <div className="text-emerald-600 mb-1.5 md:mb-3 flex justify-center group-hover:scale-110 transition-transform">
+              {React.cloneElement(item.icon as React.ReactElement, { size: 20 })}
             </div>
-            <p className="font-bold text-slate-800 text-[10px] md:text-xs leading-tight">{item.label}</p>
+            <p className="font-bold text-slate-800 text-[9px] md:text-xs leading-tight">{item.label}</p>
           </motion.div>
         ))}
       </div>
